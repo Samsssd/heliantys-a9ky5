@@ -1,33 +1,20 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { ReactNode } from "react";
+import { Figtree, Fraunces } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const bodyFont = Figtree({ subsets: ["latin"], display: "swap", variable: "--font-body-src" });
+const displayFont = Fraunces({ subsets: ["latin"], display: "swap", variable: "--font-display-src" });
 
 export const metadata: Metadata = {
-  title: "Mon application",
-  description: "Application générée avec Excelsior",
+  title: "Heliantys — Compléments alimentaires artisanaux & recettes healthy",
+  description: "Laboratoire Heliantys : découvrez nos compléments alimentaires faits maison avec ingrédients et valeurs nutritionnelles transparents, et explorez nos recettes healthy.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html
-      lang="fr"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="fr" className={`${bodyFont.variable} ${displayFont.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

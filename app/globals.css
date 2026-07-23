@@ -7,24 +7,39 @@
  * restyle the app, KEEP every token name (change the values freely) and keep
  * the @theme inline mapping so Tailwind utilities like bg-primary keep working.
  */
+
 :root {
-  --background: #fdfcfa;
-  --foreground: #1c1917;
-  --card: #ffffff;
-  --card-foreground: #1c1917;
-  --muted: #f5f3f0;
-  --muted-foreground: #78716c;
-  --border: #e7e2dc;
-  --input: #e7e2dc;
-  --primary: #1c1917;
-  --primary-foreground: #fdfcfa;
-  --secondary: #f5f3f0;
-  --secondary-foreground: #1c1917;
-  --accent: #ea683c;
-  --accent-foreground: #ffffff;
-  --destructive: #dc2626;
-  --ring: #ea683c;
+  /* Brand palette — single source of truth */
+  --cream: #f7f3ec;   /* page background */
+  --forest: #1f3a2e;  /* primary text / ink */
+  --amber: #d4961a;   /* primary accent */
+  --sage: #8ba888;    /* secondary accent */
+  --clay: #b85c38;    /* tertiary accent / CTA */
+
+  /* Font stacks — system fallbacks (remote fonts are wired elsewhere) */
+  --font-geist-sans: var(--font-body-src), system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-geist-mono: "SFMono-Regular", Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-display: var(--font-geist-display);
+
+  /* Design tokens */
+  --background: #f7f3ec;
+  --foreground: #1f3a2e;
+  --card: #fdfaf4;
+  --card-foreground: #1f3a2e;
+  --muted: #efe7d9;
+  --muted-foreground: #5d6b5e;
+  --border: #e3dac9;
+  --input: #e3dac9;
+  --primary: #1f3a2e;
+  --primary-foreground: #f7f3ec;
+  --secondary: #e3e8e0;
+  --secondary-foreground: #1f3a2e;
+  --accent: #d4961a;
+  --accent-foreground: #1f3a2e;
+  --destructive: #b91c1c;
+  --ring: #d4961a;
   --radius: 0.75rem;
+  --font-geist-display: var(--font-display-src), Georgia, Cambria, "Times New Roman", Times, serif;
 }
 
 @theme inline {
@@ -45,13 +60,55 @@
   --color-destructive: var(--destructive);
   --color-ring: var(--ring);
   --radius-app: var(--radius);
+
+  /* Named brand colors for arbitrary-value utilities */
+  --color-cream: var(--cream);
+  --color-forest: var(--forest);
+  --color-amber: var(--amber);
+  --color-sage: var(--sage);
+  --color-clay: var(--clay);
+
+  /* Font families */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-geist-display);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--amber);
+    color: var(--cream);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
